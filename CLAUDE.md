@@ -68,3 +68,10 @@ docker run --rm --name osrr_gvi_ws osrr/decargroup__gvi_ws:demo python docker/co
 - Runtime (CPU, 16 cores): one 100 s trial takes ~25 min alone (ESGVI dominates); three trials in
   parallel took ~60 min. Re-run MAP-Cauchy/ESGVI match the bundled results; MAP-GMM RMSE matches but its
   aNEES is higher (covariance with current navlie).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/decargroup__gvi_ws:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/decargroup__gvi_ws:demo osrr/decargroup__gvi_ws:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).

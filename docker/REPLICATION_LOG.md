@@ -4,23 +4,23 @@ year: 2026
 repo: decargroup__gvi_ws
 url: https://github.com/decargroup/gvi_ws
 commit: bcfe51c
-paper: Gaussian Variational Inference With Non-Gaussian Factors for State Estimation: A UWB Localization Case Study
+paper: "Gaussian Variational Inference With Non-Gaussian Factors for State Estimation: A UWB Localization Case Study"
 languages: Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/run_trial.py, docker/compare_results.py, docker/jax_shim.py
 base_image: python:3.11-slim
-gpu_required: no
+gpu_required: "no"
 data: bundled (data/real/multi exported trials + data/results/multi reference pickles)
 demo: pytest unit tests + examples/multi_localization.py (MAP asym.-Cauchy, MAP GMM, ESGVI skew-Laplace) on real UWB trials 1,5,6, compared to bundled results
 run_command: docker build --progress=plain -t osrr/decargroup__gvi_ws:demo . && docker run --rm --name osrr_gvi_ws -e TRIALS="1 5 6" osrr/decargroup__gvi_ws:demo
 result: success
-result_detail: real UWB trials 1/5/6: ESGVI pos RMSE 0.169/0.085/0.121 m (per-axis) vs MAP-Cauchy 0.184/0.127/0.162, aNEES 5.40/1.51/2.80 vs 2.86/2.47/2.84; MAP-C identical and ESGVI within 2% of bundled results; MAP-GMM aNEES higher than bundled; pytest 11 passed, 2 known upstream failures
+result_detail: "real UWB trials 1/5/6: ESGVI pos RMSE 0.169/0.085/0.121 m (per-axis) vs MAP-Cauchy 0.184/0.127/0.162, aNEES 5.40/1.51/2.80 vs 2.86/2.47/2.84; MAP-C identical and ESGVI within 2% of bundled results; MAP-GMM aNEES higher than bundled; pytest 11 passed, 2 known upstream failures"
 fixes: skip private git+ssh pymocap and ROS bag deps (only for raw-bag export); pin navlie/pymlg commits; build scikit-sparse against libsuitesparse; pytest plugin aliasing missing jax_compute_sparse_inverse; run test_build_graph directly (needs arg); translate plot_poses(line_color) to kwargs_line for current navlie; run example in scratch dir with patched config, Agg backend, trials in parallel
 image_size: 1.17 GB
 build_minutes: 3
 work_minutes: 150
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary

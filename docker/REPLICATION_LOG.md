@@ -98,7 +98,8 @@ Comparison with the paper (arXiv 2512.19855v2): the real-data results are only s
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2026/repos/decargroup__gvi_ws
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/decargroup__gvi_ws.git
+cd decargroup__gvi_ws
 docker build --progress=plain -t osrr/decargroup__gvi_ws:demo .
 docker run --rm --name osrr_gvi_ws -e TRIALS="1 5 6" osrr/decargroup__gvi_ws:demo   # ~60 min on CPU
 docker run --rm --name osrr_gvi_ws osrr/decargroup__gvi_ws:demo python docker/compare_results.py --bundled-only   # seconds
